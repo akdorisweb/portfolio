@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-body antialiased;
+}
+
+::selection {
+  background: rgba(184, 138, 106, 0.22);
+}
+
+.glass-panel {
+  @apply border border-white/70 bg-white/75 backdrop-blur-xl shadow-soft;
+}
+
+.section-label {
+  @apply text-xs uppercase tracking-[0.35em] text-bronze;
+}
+
+.heading {
+  @apply font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl;
+}
+
+.subheading {
+  @apply text-lg leading-8 text-stone-600 sm:text-xl;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
