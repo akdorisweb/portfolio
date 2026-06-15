@@ -10,3 +10,8 @@ npm run dev
 ```
 
 If you already installed dependencies inside `work`, use the root folder instead from now on.
+
+## Media
+
+- Portfolio media lives in `public/media/images` and `public/media/videos`
+- The allocation guide is in `public/media/asset-map.json`

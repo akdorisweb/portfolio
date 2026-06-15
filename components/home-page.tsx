@@ -32,7 +32,8 @@ type WorkItem = {
   title: string;
   category: string;
   description: string;
-  image: string;
+  mediaType: "image" | "video";
+  src: string;
   note: string;
 };
 
@@ -56,34 +57,66 @@ const workItems: WorkItem[] = [
   {
     title: "Haircare Routine Demo",
     category: "Haircare",
-    description: "Replace with a 15-30 second routine demo that shows texture, use, and results.",
-    image:
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80",
-    note: "Upload your vertical video here"
+    description: "A clean vertical reel that shows product use, texture, and results.",
+    mediaType: "video",
+    src: "/media/videos/haircare/haircare-gig.mp4",
+    note: "Vertical video in public/media/videos/haircare"
   },
   {
-    title: "Skincare Texture Review",
-    category: "Skincare",
-    description: "A clean, editorial clip focused on product texture, application, and trust signals.",
-    image:
-      "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80",
-    note: "Replace with a close-up product clip"
+    title: "Shampoo & Conditioner",
+    category: "Haircare",
+    description: "Product photography for a clean, premium product showcase.",
+    mediaType: "image",
+    src: "/media/images/haircare/shampoo-conditioner.jpg",
+    note: "Image in public/media/images/haircare"
   },
   {
-    title: "Lifestyle Morning Ritual",
-    category: "Lifestyle",
-    description: "Use a cinematic lifestyle reel to show your product in a real, everyday setting.",
-    image:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80",
-    note: "Add your lifestyle reel preview"
-  },
-  {
-    title: "Product Photography Set",
+    title: "Haircare Flatlay",
     category: "Product Photography",
-    description: "Feature polished still imagery for hero banners, ads, and storefront use.",
-    image:
-      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80",
-    note: "Use your best product stills"
+    description: "Flatlay product setup for ads, storefronts, and campaign assets.",
+    mediaType: "image",
+    src: "/media/images/haircare/dsc-0948-haircare-flatlay.jpg",
+    note: "Image in public/media/images/haircare"
+  },
+  {
+    title: "Dress Try-On",
+    category: "Fashion",
+    description: "A polished fashion video for clothing, fit, and movement.",
+    mediaType: "video",
+    src: "/media/videos/fashion/dress-gig.mp4",
+    note: "Vertical video in public/media/videos/fashion"
+  },
+  {
+    title: "Outfit of the Day",
+    category: "Lifestyle",
+    description: "Simple lifestyle reel that feels natural and social-first.",
+    mediaType: "video",
+    src: "/media/videos/fashion/ootd.mp4",
+    note: "Vertical video in public/media/videos/fashion"
+  },
+  {
+    title: "Sneaker Feature",
+    category: "Product Photography",
+    description: "Clean product-focused imagery for footwear or fashion campaigns.",
+    mediaType: "image",
+    src: "/media/images/fashion/sneakers-floor.jpg",
+    note: "Image in public/media/images/fashion"
+  },
+  {
+    title: "Sportswear Reel",
+    category: "Lifestyle",
+    description: "Movement-focused short-form content for activewear brands.",
+    mediaType: "video",
+    src: "/media/videos/fashion/sports-wear.mp4",
+    note: "Vertical video in public/media/videos/fashion"
+  },
+  {
+    title: "Try-On Feature",
+    category: "Fashion",
+    description: "A first-person styling clip that works well for hooks and organic social.",
+    mediaType: "video",
+    src: "/media/videos/fashion/try-on.mp4",
+    note: "Vertical video in public/media/videos/fashion"
   }
 ];
 
@@ -266,6 +299,38 @@ function AnimatedNumber({
       {count}
       {suffix}
     </span>
+  );
+}
+
+function MediaPreview({
+  item,
+  className = ""
+}: {
+  item: WorkItem;
+  className?: string;
+}) {
+  if (item.mediaType === "video") {
+    return (
+      <video
+        src={item.src}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={item.src}
+      alt={item.title}
+      width={1200}
+      height={900}
+      className={className}
+    />
   );
 }
 
@@ -464,7 +529,7 @@ export function HomePage() {
               <div className="relative overflow-hidden rounded-[2rem] border border-black/5 bg-white p-3 shadow-soft dark:border-white/10 dark:bg-stone-900">
                 <div className="overflow-hidden rounded-[1.5rem] bg-cream dark:bg-stone-800">
                   <Image
-                    src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=80"
+                    src="/media/images/portraits/whatsapp-2025-braids.jpg"
                     alt="Doris Akimana portrait"
                     width={1200}
                     height={1400}
@@ -526,8 +591,8 @@ export function HomePage() {
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative overflow-hidden rounded-[2rem] border border-black/5 bg-white p-3 shadow-soft dark:border-white/10 dark:bg-stone-900">
               <Image
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
-                alt="Professional portrait placeholder"
+                src="/media/images/portraits/whatsapp-2024-denim-jacket.jpg"
+                alt="Professional portrait"
                 width={1000}
                 height={1200}
                 className="h-full min-h-[460px] w-full rounded-[1.5rem] object-cover"
@@ -578,7 +643,7 @@ export function HomePage() {
           id="work"
           eyebrow="Portfolio"
           title="Featured Work"
-          subtitle="A clean premium gallery with placeholder clips and stills ready for your real portfolio uploads."
+          subtitle="A clean premium gallery using the local media folders so you can swap or relocate assets easily."
           className="bg-gradient-to-b from-transparent to-cream/40 dark:to-stone-900/40"
         >
           <div className="grid gap-6 md:grid-cols-2">
@@ -591,11 +656,8 @@ export function HomePage() {
                 className="group overflow-hidden rounded-[2rem] border border-black/5 bg-white text-left shadow-soft transition dark:border-white/10 dark:bg-stone-900"
               >
                 <div className="relative">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    width={1200}
-                    height={900}
+                  <MediaPreview
+                    item={item}
                     className="h-[320px] w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -921,11 +983,8 @@ export function HomePage() {
                 <X className="h-5 w-5" />
               </button>
               <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-                <Image
-                  src={activeWork.image}
-                  alt={activeWork.title}
-                  width={1400}
-                  height={1200}
+                <MediaPreview
+                  item={activeWork}
                   className="h-full min-h-[420px] w-full object-cover"
                 />
                 <div className="p-8">

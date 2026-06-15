@@ -1,0 +1,84 @@
+{
+  "images": {
+    "haircare": [
+      {
+        "file": "shampoo-conditioner.jpg",
+        "use": "Haircare product hero"
+      },
+      {
+        "file": "dsc-0948-haircare-flatlay.jpg",
+        "use": "Product flatlay / ad creative"
+      }
+    ],
+    "fashion": [
+      {
+        "file": "sneakers-floor.jpg",
+        "use": "Product photography / footwear feature"
+      },
+      {
+        "file": "sneakers-side.jpg",
+        "use": "Footwear detail shot"
+      },
+      {
+        "file": "orange-dress-portrait.jpg",
+        "use": "Fashion / portrait feature"
+      },
+      {
+        "file": "black-top-selfie.jpg",
+        "use": "Lifestyle selfie / social frame"
+      },
+      {
+        "file": "new-balance-box-shot.jpg",
+        "use": "Product box shot"
+      }
+    ],
+    "portraits": [
+      {
+        "file": "whatsapp-2023-smile.jpg",
+        "use": "Portrait / about section"
+      },
+      {
+        "file": "whatsapp-2024-polka-dot.jpg",
+        "use": "Portrait / brand personality"
+      },
+      {
+        "file": "whatsapp-2024-denim-jacket.jpg",
+        "use": "Hero portrait"
+      },
+      {
+        "file": "whatsapp-2025-braids.jpg",
+        "use": "Hero portrait / featured creator"
+      }
+    ]
+  },
+  "videos": {
+    "haircare": [
+      {
+        "file": "haircare-gig.mp4",
+        "use": "Haircare UGC reel"
+      }
+    ],
+    "fashion": [
+      {
+        "file": "dress-gig.mp4",
+        "use": "Dress try-on reel"
+      },
+      {
+        "file": "ootd.mp4",
+        "use": "Outfit of the day"
+      },
+      {
+        "file": "shoes.mp4",
+        "use": "Shoe feature reel"
+      },
+      {
+        "file": "sports-wear.mp4",
+        "use": "Sportswear reel"
+      },
+      {
+        "file": "try-on.mp4",
+        "use": "Try-on / fashion reel"
+      }
+    ]
+  }
+}
